@@ -9,8 +9,10 @@ struct SettingsView: View {
     @AppStorage("showAnalog") private var showAnalog: Bool = false
     @AppStorage("blinkColon") private var blinkColon: Bool = false
     @AppStorage("themeID") private var themeID: String = "midnight"
-    @AppStorage("clockSize") private var clockSizeRaw: String = ClockSize.standard.rawValue
-    @AppStorage("secondaryZone") private var secondaryZoneRaw: String = SecondaryZone.none.rawValue
+    @AppStorage("clockSize")
+    private var clockSizeRaw: String = ClockSize.standard.rawValue
+    @AppStorage("secondaryZone")
+    private var secondaryZoneRaw: String = SecondaryZone.none.rawValue
     @AppStorage("alwaysOnTop") private var alwaysOnTop: Bool = false
 
     var body: some View {

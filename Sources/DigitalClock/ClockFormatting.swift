@@ -25,12 +25,11 @@ enum ClockFormatting {
         return date.formatted(style)
     }
 
-    /// Returns HH:MM(:SS) and AM/PM. Uses a 12-hour display when
-    /// hour24 is false.
+    /// Returns the zero-padded hour, minute, and second, plus AM/PM.
+    /// Uses a 12-hour display when hour24 is false.
     static func timeParts(
         for date: Date,
         hour24: Bool,
-        showSeconds: Bool,
         timeZone: TimeZone = .current
     ) -> (hour: String, minute: String, second: String, ampm: String?) {
         var cal = calendar
@@ -40,22 +39,26 @@ enum ClockFormatting {
         let m = c.minute ?? 0
         let s = c.second ?? 0
 
+        func pad(_ value: Int) -> String { String(format: "%02d", value) }
+
         if hour24 {
-            return (String(format: "%02d", h), String(format: "%02d", m), String(format: "%02d", s), nil)
+            return (pad(h), pad(m), pad(s), nil)
         } else {
             let ampm = h < 12 ? "AM" : "PM"
             let h12 = h % 12 == 0 ? 12 : h % 12
-            return (String(format: "%02d", h12), String(format: "%02d", m), String(format: "%02d", s), ampm)
+            return (pad(h12), pad(m), pad(s), ampm)
         }
     }
 
     static func hhmm(for date: Date, timeZone: TimeZone) -> String {
-        let p = timeParts(for: date, hour24: true, showSeconds: false, timeZone: timeZone)
+        let p = timeParts(for: date, hour24: true, timeZone: timeZone)
         return "\(p.hour):\(p.minute)"
     }
 
     /// Returns the millisecond part (000-999).
     static func milliseconds(for date: Date) -> Int {
-        Int(date.timeIntervalSince1970.truncatingRemainder(dividingBy: 1) * 1000)
+        let fraction = date.timeIntervalSince1970
+            .truncatingRemainder(dividingBy: 1)
+        return Int(fraction * 1000)
     }
 }

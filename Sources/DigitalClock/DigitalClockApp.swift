@@ -3,6 +3,8 @@ import AppKit
 
 @main
 struct DigitalClockApp: App {
+    @AppStorage("alwaysOnTop") private var alwaysOnTop: Bool = false
+
     var body: some Scene {
         Window("Digital Clock", id: "main") {
             ContentView()
@@ -16,13 +18,9 @@ struct DigitalClockApp: App {
                 }
             }
             CommandGroup(after: .newItem) {
-                Button(Localization.text("Always on Top")) {
-                    UserDefaults.standard.set(
-                        !(UserDefaults.standard.bool(forKey: "alwaysOnTop")),
-                        forKey: "alwaysOnTop"
-                    )
-                }
-                .keyboardShortcut("t", modifiers: [.command, .option])
+                // A Toggle shows a checkmark for the current state.
+                Toggle(Localization.text("Always on Top"), isOn: $alwaysOnTop)
+                    .keyboardShortcut("t", modifiers: [.command, .option])
             }
         }
 

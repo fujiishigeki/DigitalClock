@@ -10,13 +10,19 @@ struct ContentView: View {
     @AppStorage("showAnalog") private var showAnalog: Bool = false
     @AppStorage("blinkColon") private var blinkColon: Bool = false
     @AppStorage("themeID") private var themeID: String = "midnight"
-    @AppStorage("clockSize") private var clockSizeRaw: String = ClockSize.standard.rawValue
-    @AppStorage("secondaryZone") private var secondaryZoneRaw: String = SecondaryZone.none.rawValue
+    @AppStorage("clockSize")
+    private var clockSizeRaw: String = ClockSize.standard.rawValue
+    @AppStorage("secondaryZone")
+    private var secondaryZoneRaw: String = SecondaryZone.none.rawValue
     @AppStorage("alwaysOnTop") private var alwaysOnTop: Bool = false
 
     private var theme: ClockTheme { ClockTheme.theme(id: themeID) }
-    private var clockSize: ClockSize { ClockSize(rawValue: clockSizeRaw) ?? .standard }
-    private var secondaryZone: SecondaryZone { SecondaryZone(rawValue: secondaryZoneRaw) ?? .none }
+    private var clockSize: ClockSize {
+        ClockSize(rawValue: clockSizeRaw) ?? .standard
+    }
+    private var secondaryZone: SecondaryZone {
+        SecondaryZone(rawValue: secondaryZoneRaw) ?? .none
+    }
 
     var body: some View {
         let interval: TimeInterval = showMilliseconds ? 0.01 : 0.1
@@ -32,7 +38,9 @@ struct ContentView: View {
     private func clockBody(now: Date) -> some View {
         VStack(spacing: 14) {
             if showAnalog {
-                AnalogClockView(date: now, theme: theme, size: clockSize.analogSize)
+                AnalogClockView(
+                    date: now, theme: theme, size: clockSize.analogSize
+                )
             }
 
             ClockTimeRow(
@@ -58,10 +66,14 @@ struct ContentView: View {
             if let tz = secondaryZone.timeZone {
                 HStack(spacing: 8) {
                     Text(Localization.text(secondaryZone.label))
-                        .font(.system(size: 15, weight: .semibold, design: .rounded))
+                        .font(.system(
+                            size: 15, weight: .semibold, design: .rounded
+                        ))
                         .foregroundStyle(theme.accent)
                     Text(ClockFormatting.hhmm(for: now, timeZone: tz))
-                        .font(.system(size: 20, weight: .bold, design: .rounded))
+                        .font(.system(
+                            size: 20, weight: .bold, design: .rounded
+                        ))
                         .monospacedDigit()
                         .foregroundStyle(theme.primary)
                 }
@@ -117,7 +129,9 @@ struct ContentView: View {
                 .pickerStyle(.segmented)
 
                 Button(Localization.text("Settings…")) {
-                    NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+                    NSApp.sendAction(
+                        Selector(("showSettingsWindow:")), to: nil, from: nil
+                    )
                 }
                 .keyboardShortcut(",")
             }
@@ -146,9 +160,7 @@ struct ClockTimeRow: View {
     }
 
     private var time: AttributedString {
-        let parts = ClockFormatting.timeParts(
-            for: date, hour24: hour24, showSeconds: showSeconds
-        )
+        let parts = ClockFormatting.timeParts(for: date, hour24: hour24)
         var result = AttributedString()
         if let ampm = parts.ampm {
             result = AttributedString(ampm + " ")
