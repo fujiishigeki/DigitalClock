@@ -74,5 +74,4 @@ and main window behavior.
 
 ## License
 
-Licensed under the Apache License, Version 2.0. See the `LICENSE`
-file for the full text.
+Digital Clock is licensed under the [MIT License](LICENSE).
