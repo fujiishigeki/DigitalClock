@@ -19,18 +19,18 @@ swift run
 ### Creating a `.app` bundle
 
 ```sh
-./build_app.sh
-open "Digital Clock.app"
+scripts/build-app.sh
+open "build/Digital Clock.app"
 ```
 
-Copy the generated `Digital Clock.app` to the Applications folder
-(or elsewhere) to use it.
+Copy the generated `build/Digital Clock.app` to the Applications
+folder (or elsewhere) to use it.
 
 ### Creating a signed disk image
 
-`./release.sh` signs the app with a Developer ID Application
-certificate, packs it into `DigitalClock-<version>.dmg`, and notarizes
-and staples the disk image. Store notary credentials once with:
+`scripts/release.sh` signs the app with a Developer ID Application
+certificate, packs it into `build/DigitalClock-<version>.dmg`, and
+notarizes and staples the disk image. Store notary credentials once with:
 
 ```sh
 xcrun notarytool store-credentials notary \

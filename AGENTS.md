@@ -21,13 +21,18 @@ with Swift 6.0 or later.
 
 - Run `swift run` from the project root to launch the app.
 - Run `swift test` to execute the tests in `Tests/DigitalClockTests/`.
-- Run `./build_app.sh` to build the release app. This replaces the existing
-  `Digital Clock.app` in the project root.
-- Run `./release.sh` to build, sign (Developer ID, hardened runtime),
-  and notarize `DigitalClock-<version>.dmg` (`SKIP_NOTARIZE=1` signs
-  only). Signing must stay the last change to the bundle.
-- Edit source files under `Sources/DigitalClock/`. The `.build/` directory
-  and the app bundle contain generated files.
+- Besides the standard SwiftPM layout, scripts live in `scripts/`
+  and all generated output (app bundle, disk image) in `build/`, so
+  the root holds only sources, one ignore rule covers the output,
+  and `rm -rf build` cleans it.
+- Run `scripts/build-app.sh` to build the release app. This replaces
+  the existing `build/Digital Clock.app`.
+- Run `scripts/release.sh` to build, sign (Developer ID, hardened
+  runtime), and notarize `build/DigitalClock-<version>.dmg`
+  (`SKIP_NOTARIZE=1` signs only). Signing must stay the last change
+  to the bundle.
+- Edit source files under `Sources/DigitalClock/`. The `.build/` and
+  `build/` directories contain generated files.
 
 ## Project Conventions
 
