@@ -26,6 +26,20 @@ open "Digital Clock.app"
 Copy the generated `Digital Clock.app` to the Applications folder
 (or elsewhere) to use it.
 
+### Creating a signed disk image
+
+`./release.sh` signs the app with a Developer ID Application
+certificate, packs it into `DigitalClock-<version>.dmg`, and notarizes
+and staples the disk image. Store notary credentials once with:
+
+```sh
+xcrun notarytool store-credentials notary \
+    --apple-id <Apple ID> --team-id <Team ID>
+```
+
+Set `SIGN_ID` to choose the identity, `NOTARY_PROFILE` for another
+keychain profile, or `SKIP_NOTARIZE=1` to sign only.
+
 ## Features
 
 Menus and settings follow the macOS language preference. The app supports

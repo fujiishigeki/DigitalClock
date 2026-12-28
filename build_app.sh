@@ -73,7 +73,7 @@ cat > "$APP_DIR/Contents/Info.plist" <<'PLIST'
     <key>CFBundleExecutable</key>
     <string>DigitalClock</string>
     <key>CFBundleIdentifier</key>
-    <string>com.example.digitalclock</string>
+    <string>com.github.fujiishigeki.DigitalClock</string>
     <key>CFBundleName</key>
     <string>Digital Clock</string>
     <key>CFBundleDisplayName</key>
